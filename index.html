@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Валідація вхідних даних</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        form {
+            width: 320px;
+            padding: 20px;
+            border: 1px solid #aaa;
+            border-radius: 8px;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+        }
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+        .success {
+            color: green;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Форма реєстрації</h2>
+
+<form id="regForm">
+    <label>Логін:</label>
+    <input type="text" id="login">
+    <div class="error" id="loginError"></div>
+
+    <label>Ім'я:</label>
+    <input type="text" id="name">
+    <div class="error" id="nameError"></div>
+
+    <label>Електронна пошта:</label>
+    <input type="email" id="email">
+    <div class="error" id="emailError"></div>
+
+    <label>Пароль:</label>
+    <input type="password" id="password">
+    <div class="error" id="passError"></div>
+
+    <label>Номер телефону:</label>
+    <input type="text" id="phone">
+    <div class="error" id="phoneError"></div>
+
+    <label>Дата народження:</label>
+    <input type="date" id="dob">
+    <div class="error" id="dobError"></div>
+
+    <button type="submit">Зареєструватись</button>
+</form>
+
+<div id="successMsg" class="success"></div>
+
+<script>
+document.getElementById("regForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let valid = true;
+
+    let login = document.getElementById("login").value;
+    if (login.length < 5) {
+        valid = false;
+        document.getElementById("loginError").innerText = "Логін повинен містити мін 5 символів.";
+    } else document.getElementById("loginError").innerText = "";
+
+    let name = document.getElementById("name").value;
+    if (!/^[A-Za-zА-Яа-яІіЇїЄє]+$/.test(name)) {
+        valid = false;
+        document.getElementById("nameError").innerText = "Ім'я повинно містити лише літери.";
+    } else document.getElementById("nameError").innerText = "";
+
+    let email = document.getElementById("email").value;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        valid = false;
+        document.getElementById("emailError").innerText = "Некоректна електронна адреса.";
+    } else document.getElementById("emailError").innerText = "";
+
+    let password = document.getElementById("password").value;
+    if (!/^(?=.*[A-Z])(?=.*\d).{8,}$/.test(password)) {
+        valid = false;
+        document.getElementById("passError").innerText =
+            "Пароль має містити мін 8 символів, одну велику літеру та цифру.";
+    } else document.getElementById("passError").innerText = "";
+
+    let phone = document.getElementById("phone").value;
+    if (!/^\d+$/.test(phone) || phone.length < 9) {
+        valid = false;
+        document.getElementById("phoneError").innerText =
+            "Телефон повинен містити лише цифри (мінімум 9).";
+    } else document.getElementById("phoneError").innerText = "";
+
+    let dob = document.getElementById("dob").value;
+    let today = new Date().toISOString().split("T")[0];
+    if (!dob || dob > today) {
+        valid = false;
+        document.getElementById("dobError").innerText = "Дата не може бути майбутньою.";
+    } else document.getElementById("dobError").innerText = "";
+
+    if (valid) {
+        document.getElementById("successMsg").innerText = "Реєстрація пройшла успішно!";
+    } else {
+        document.getElementById("successMsg").innerText = "";
+    }
+});
+</script>
+
+</body>
+</html>
